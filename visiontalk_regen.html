@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>VisionTalk — Modern Minimal</title>
+<meta name="description" content="VisionTalk — audio-first assistive tech. Minimal, concise landing pages with video background." />
+<style>
+:root{--bg:#071022;--card:#0f1724;--muted:#98a2b3;--accent:#6ee7b7;--glass:rgba(255,255,255,0.04);--radius:12px;--maxw:1100px;font-family:Inter,system-ui,Segoe UI,Roboto,Arial;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:whitesmoke;-webkit-font-smoothing:antialiased;}
+.container{max-width:var(--maxw);margin:0 auto;padding:28px;}
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(2,6,23,0.45), rgba(2,6,23,0.15));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0}
+.brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+.logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;color:#042029;font-weight:900}
+nav ul{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+nav a{color:var(--muted);font-weight:700;text-decoration:none}
+.cta{background:linear-gradient(90deg,var(--accent),#60a5fa);color:#042029;padding:8px 12px;border-radius:10px;font-weight:800;border:none}
+
+/* landing video hero */
+.hero-wrap{position:relative;height:72vh;display:grid;align-items:center}
+.bg-video{position:absolute;inset:0;object-fit:cover;width:100%;height:100%;filter:brightness(0.35) contrast(1.05);}
+.hero-content{position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:48px;max-width:var(--maxw);margin:0 auto}
+.hero-left{max-width:60ch}
+.eyebrow{color:var(--accent);font-weight:900;letter-spacing:0.06em}
+h1{font-size:clamp(28px,4.5vw,44px);margin:10px 0}
+.lead{color:var(--muted);line-height:1.45}
+.hero-actions{margin-top:16px;display:flex;gap:12px}
+
+/* simple pages */
+.page{display:none;padding:48px 0}
+.page.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 8px 30px rgba(2,6,23,0.5)}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.grid-two{display:grid;grid-template-columns:1fr 360px;gap:20px}
+
+/* footer */
+footer{padding:18px 0;color:var(--muted);border-top:1px solid rgba(255,255,255,0.03);text-align:center}
+
+/* responsive */
+@media (max-width:900px){.hero-content{flex-direction:column;text-align:center}.grid-two{grid-template-columns:1fr}nav ul{display:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+</style>
+
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="brand" onclick="navigate('home')"><div class="logo">V</div><div style="font-weight:900">VisionTalk</div></div>
+    <nav aria-label="Main"><ul><li><a href="#home" onclick="navigate('home');return false">Home</a></li><li><a href="#products" onclick="navigate('products');return false">Products</a></li><li><a href="#about" onclick="navigate('about');return false">About</a></li><li><a href="#contact" onclick="navigate('contact');return false">Contact</a></li></ul></nav>
+    <div><button class="cta" onclick="speak('Opening VisionTalk.')">Listen</button></div>
+  </div>
+</header>
+
+<main>
+  <!-- HOME with video background -->
+  <section id="home" class="hero-wrap page active" aria-labelledby="home-title">
+    <div class="hero-overlay" aria-hidden="true"></div>
+<div class="scan-line" aria-hidden="true"></div>
+
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="visiontalk_bg.mp4" type="video/mp4">
+    </video>
+
+    <div class="hero-content container">
+      <div class="hero-left">
+        <div class="eyebrow">Audio‑first • Minimal • Classy</div>
+        <h1 id="home-title">VisionTalk — Listen to the world</h1>
+        <p class="lead">Compact wearables, real‑time audio UI, and on‑device models that respect privacy. Minimal interface, powerful assistive intelligence.</p>
+        <div class="hero-actions">
+          <button class="cta" onclick="navigate('products')">Shop products</button>
+          <button style="background:transparent;border:1px solid rgba(255,255,255,0.06);padding:8px 12px;border-radius:10px;color:var(--muted)" onclick="navigate('about')">Learn more</button>
+        </div>
+      </div>
+
+      <aside style="width:360px">
+        <div class="card" style="display:flex;flex-direction:column;gap:12px;align-items:center">
+          <img src="vision_img2.jpg" alt="VisionTalk device" />
+          <div style="font-weight:900">VisionTalk Assist</div>
+          <div class="muted" style="color:var(--muted)">Wearable camera + audio assistant. Reads text, identifies objects, gives navigation cues.</div>
+          <div style="margin-top:8px;display:flex;gap:8px"><button class="cta" onclick="openProduct(101)">View</button></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="page" aria-labelledby="products-title">
+    <div class="container">
+      <h2 id="products-title">Products</h2>
+      <p class="lead" style="color:var(--muted)">Concise descriptions and clean visuals. Click a product to hear a short description.</p>
+      <div class="cards" id="productsGrid" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="page" aria-labelledby="about-title">
+    <div class="container grid-two">
+      <div>
+        <h2 id="about-title">About VisionTalk</h2>
+        <p style="color:var(--muted)">We build focused assistive products for independence — compact hardware, private on‑device speech, and simple UIs that scale.VisionTok is an AI-powered assistive mobile application designed to support blind and visually impaired individuals in navigating the world with confidence. Our mission is to make everyday environments safer, more accessible, and easier to understand through the power of voice, sound, and intelligent detection.
+
+We believe that lack of sight should never limit independence. VisionTok combines real-time object detection, text reading, audio navigation, and hands-free voice commands to help users move freely—whether they are crossing a road, reading a book, identifying obstacles, or locating important places around them.
+
+Our team is dedicated to building technology that empowers, supports, and enhances the quality of life for visually impaired users. With VisionTok, we aim to provide not just an app, but a reliable digital companion that promotes safety, confidence, and independence in everyday life.</p>
+        <ul style="color:var(--muted)"><li>Speech-first interaction</li><li>Privacy-focused on-device models</li><li>Simple hardware, durable design
+        </li></ul>
+      </div>
+      <aside>
+        <div class="card">          <img src="vision_img1.jpg" alt="team or product" />
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="page" aria-labelledby="contact-title">
+    <div class="container" style="max-width:900px;margin:0 auto">
+      <h2 id="contact-title">Contact</h2>
+      <div style="display:grid;grid-template-columns:1fr 320px;gap:18px;margin-top:12px">
+        <form onsubmit="event.preventDefault();handleContact()" style="display:grid;gap:10px">
+          <input id="name" placeholder="Your name" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit"/>
+          <input id="email" type="email" placeholder="Email" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit"/>
+          <textarea id="message" placeholder="Message" required style="padding:12px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit"></textarea>
+          <button class="cta" type="submit">Send</button>
+        </form>
+        <aside>
+          <div class="card">
+            <strong>Support</strong>
+            <p style="color:var(--muted);margin-top:8px">support@visiontalk.example<br>Mon–Fri, 9–6 IST</p>
+            <div style="margin-top:10px;color:var(--muted)">We respect privacy. Submissions can be stored to a secure database (see docs).</div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer><div class="container">VisionTalk • © <span id="year"></span></div></footer>
+
+
+<section id="faq" style="padding:60px 0;">
+  <div class="container">
+    <h2 class="section-title">Frequently Asked Questions</h2>
+
+    <!-- FAQ Item -->
+    <div class="faq-list">
+
+      <details>
+        <summary>What can you do?</summary>
+        <p>I can answer questions, provide explanations, help with tasks, and offer guidance based on your input.</p>
+      </details>
+
+      <details>
+        <summary>How do I use this chatbot?</summary>
+        <p>Just type your question or request, and I’ll do my best to help.</p>
+      </details>
+
+      <details>
+        <summary>Is this chatbot free to use?</summary>
+        <p>Yes, basic usage is free. Some advanced features may depend on the platform that hosts me.</p>
+      </details>
+
+      <details>
+        <summary>Do you store my messages?</summary>
+        <p>I don’t personally store any messages. Your platform may have its own data policies.</p>
+      </details>
+
+      <details>
+        <summary>Can you understand any language?</summary>
+        <p>I can understand and respond in many languages, but accuracy varies depending on the language.</p>
+      </details>
+
+      <details>
+        <summary>Can you solve math problems?</summary>
+        <p>Yes, I can handle basic and advanced math as long as the problem is clearly written.</p>
+      </details>
+
+      <details>
+        <summary>Can you help with homework or assignments?</summary>
+        <p>I can explain concepts and guide you through problems, but I won’t complete full assignments for you.</p>
+      </details>
+
+      <details>
+        <summary>Are you always accurate?</summary>
+        <p>I aim to provide correct information, but I can sometimes make mistakes. It’s good to verify important details.</p>
+      </details>
+
+      <details>
+        <summary>Where do you get your information?</summary>
+        <p>I generate responses based on patterns in the data I was trained on and the context you provide.</p>
+      </details>
+
+      <details>
+        <summary>Can you make jokes or be funny?</summary>
+        <p>Yes! Just ask for a joke or tell me the type of humor you like.</p>
+      </details>
+
+      <details>
+        <summary>Can you remember what I said earlier?</summary>
+        <p>I can maintain context during a session, but I don’t retain information long-term.</p>
+      </details>
+
+      <details>
+        <summary>Can you translate text?</summary>
+        <p>Yes, I can translate between many languages. Just provide the text and target language.</p>
+      </details>
+
+      <details>
+        <summary>Can you write emails, stories, or messages?</summary>
+        <p>Absolutely—tell me the style, purpose, and any details you want included.</p>
+      </details>
+
+      <details>
+        <summary>Are my conversations private?</summary>
+        <p>Your privacy matters. Check the platform’s privacy policy to see how data is handled.</p>
+      </details>
+
+      <details>
+        <summary>Can you recommend movies, books, or music?</summary>
+        <p>Yes! Tell me your preferences and I’ll suggest options.</p>
+      </details>
+
+      <details>
+        <summary>Can you create images?</summary>
+        <p>If the platform supports image generation, I can create visuals based on descriptions.</p>
+      </details>
+
+      <details>
+        <summary>Can you remember my personal details?</summary>
+        <p>No, I don’t store personal information. Each session starts fresh.</p>
+      </details>
+
+      <details>
+        <summary>Do you replace human experts?</summary>
+        <p>No, I provide helpful information, but I’m not a substitute for professional advice.</p>
+      </details>
+
+      <details>
+        <summary>Can I customize your responses?</summary>
+        <p>Some platforms allow customization. It depends on where you’re using me.</p>
+      </details>
+
+      <details>
+        <summary>What should I do if you don’t understand me?</summary>
+        <p>Try rephrasing your question or giving more detail. I’ll do my best to follow along.</p>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- modal (lightweight) -->
+<div id="modal" style="position:fixed;left:0;top:0;right:0;bottom:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:60">
+  <div style="background:var(--card);padding:18px;border-radius:12px;max-width:720px;width:94%">
+    <div id="modalInner"></div>
+    <div style="margin-top:12px;text-align:right"><button onclick="closeModal()" class="cta">Close</button></div>
+  </div>
+</div>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Product data uses the provided images
+const PRODUCTS = [
+  {id:101,title:'VisionTalk Assist',price:12999,img:'vision_img2.jpg'},
+  {id:102,title:'Pocket Reader',price:4999,img:'vision_img1.jpg'},
+  {id:103,title:'Haptic Cane',price:7499,img:'vision_img6.jpg'},
+  {id:104,title:'AudioMaps Sub',price:1999,img:'vision_img5.jpg'},
+  {id:105,title:'Developer SDK',price:0,img:'vision_img4.jpg'},
+];
+
+function renderProducts(){
+  const g = document.getElementById('productsGrid');
+  g.innerHTML = PRODUCTS.map(p=>`<article class="card" tabindex="0"><img src="${p.img}" alt="${p.title}"><div style="font-weight:900;margin-top:6px">${p.title}</div><div style="color:var(--muted)">${p.price?('₹'+p.price.toLocaleString()):'Free'}</div><div style="margin-top:8px"><button class="cta" onclick="openProduct(${p.id})">Details</button></div></article>`).join('');
+}
+function openProduct(id){
+  const p = PRODUCTS.find(x=>x.id===id);
+  document.getElementById('modalInner').innerHTML = `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><img src="${'${p.img}'}" style="width:100%;height:240px;object-fit:cover;border-radius:8px" alt="${'${p.title}'}"><div><div style="font-weight:900">${'${p.title}'}</div><div style="color:var(--muted);margin-top:8px">${'${p.price?("₹"+p.price.toLocaleString()):"Free"}'}</div><div style="margin-top:12px;color:var(--muted)">${'Short demo description for '}${'${p.title}'}</div></div></div>`;
+  document.getElementById('modal').style.display = 'flex';
+  speak(p.title + '. ' + (p.price?('Price '+p.price):'Free'));
+}
+function closeModal(){document.getElementById('modal').style.display='none'}
+function navigate(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));const el=document.getElementById(page);if(el)el.classList.add('active');history.replaceState(null,'','#'+page);const title=(el.querySelector('h1,h2')?.textContent)||page;speak(title+' page');window.scrollTo({top:0,behavior:'smooth'})}
+function speak(text){if(!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(text);u.lang='en-IN';window.speechSynthesis.cancel();window.speechSynthesis.speak(u)}
+function handleContact(){const n=document.getElementById('name').value.trim();const e=document.getElementById('email').value.trim();const m=document.getElementById('message').value.trim();alert('Thanks '+n+' — demo received.');speak('Message received.');document.getElementById('name').value='';document.getElementById('email').value='';document.getElementById('message').value=''}
+window.addEventListener('DOMContentLoaded',()=>{const hash=location.hash.replace('#','')||'home';navigate(hash);renderProducts();window.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});});
+</script>
+<chat-bot platform_id="a0eed40b-f38b-4ec8-bbbb-50d30911edae" user_id="8701cae1-fd0c-47b9-9ac1-1e7d720a1437" chatbot_id="d6a0453c-18ec-49e2-a382-3732ccbabde6"><a href="https://www.expertise.ai/?utm_source=widget&utm_medium=referral">expertise.ai - AI SDR Agent</a></chat-bot><script src="https://cdn.expertise.ai/chat-bot-loader.js" defer></script>
+
+<script>
+(function(){
+  function speak(text){
+    if(!('speechSynthesis' in window)) return;
+    var u=new SpeechSynthesisUtterance(text);
+    u.lang='en-IN';
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(u);
+  }
+
+  if(!sessionStorage.getItem('vt_onboarded')){
+    try{
+      speak('Welcome to VisionTalk. Use the navigation to explore products, learn more, or contact us.');
+      sessionStorage.setItem('vt_onboarded','1');
+    }catch(e){}
+  }
+
+  document.addEventListener('click',function(ev){
+    var modal=document.getElementById('modal');
+    if(modal && modal.style.display==='flex' && ev.target===modal){
+      modal.style.display='none';
+    }
+  });
+
+  window.vtSpeak = speak;
+})();
+</script>
+
+</body>
+</html>
